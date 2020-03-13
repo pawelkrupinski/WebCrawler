@@ -22,10 +22,10 @@ public class AcceptanceTest {
         assertThat(links, hasItem("https://www.babylonhealth.com/"));
         assertThat(links, hasItem("https://www.babylonhealth.com/about"));
         assertThat(links, hasItem("https://www.babylonhealth.com/ai"));
-        assertThat(links, hasItem("https://www.babylonhealth.com/office-locations"));
         assertThat(links, hasItem("https://www.babylonhealth.com/about"));
         assertThat(links, hasItem("https://www.babylonhealth.com/product"));
         assertThat(links, hasItem("https://www.babylonhealth.com/blog"));
         assertThat(links, hasItem("https://www.babylonhealth.com/download-app"));
+        assertThat(links, hasItem("https://www.babylonhealth.com/office-locations"));
     }
 }
