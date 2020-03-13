@@ -2,6 +2,10 @@ package webcrawler;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+
+import static com.google.common.collect.Lists.newArrayList;
+import static com.google.common.collect.Sets.newHashSet;
 
 public class WebCrawler {
     private final WebClient webClient;
@@ -13,8 +17,25 @@ public class WebCrawler {
     }
     
     public List<String> internalLinks(String url) {
+        final Set<String> toVisit = newHashSet(url);
+        final Set<String> alreadyVisited = newHashSet();
+
+        while (!toVisit.isEmpty()) {
+            for (String link : newHashSet(toVisit)) {
+                toVisit.remove(link);
+                if (!alreadyVisited.contains(link)) {
+                    alreadyVisited.add(link);
+                    Set<String> urlsOnThePage = fetchUrls(link);
+                    toVisit.addAll(urlsOnThePage);
+                }
+            }   
+        }
+        return newArrayList(alreadyVisited);
+    }
+
+    private Set<String> fetchUrls(String url) {
         return webClient.fetchPage(url)
-                .map(parser::internalLinks)
-                .orElse(Collections.emptyList());
+                    .map(parser::internalLinks)
+                    .orElse(Collections.emptySet());
     }
 }

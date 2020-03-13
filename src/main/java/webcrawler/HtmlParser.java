@@ -1,7 +1,7 @@
 package webcrawler;
 
-import java.util.List;
+import java.util.Set;
 
 public interface HtmlParser {
-    List<String> internalLinks(String pageContent);
+    Set<String> internalLinks(String pageContent);
 }

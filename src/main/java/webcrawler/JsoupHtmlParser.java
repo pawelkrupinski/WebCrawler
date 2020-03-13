@@ -1,10 +1,10 @@
 package webcrawler;
 
-import java.util.List;
+import java.util.Set;
 
 public class JsoupHtmlParser implements HtmlParser {
     @Override
-    public List<String> internalLinks(String pageContent) {
+    public Set<String> internalLinks(String pageContent) {
         return null;
     }
 }
