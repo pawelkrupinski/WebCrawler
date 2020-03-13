@@ -1,6 +1,7 @@
 package webcrawler.acceptance;
 
 import org.junit.jupiter.api.Test;
+import webcrawler.JsoupHtmlParser;
 import webcrawler.WebClient;
 import webcrawler.WebCrawler;
 
@@ -12,7 +13,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class AcceptanceTest {
 
     private final WebClient webClient = new MockClient();
-    private final WebCrawler webCrawler = new WebCrawler(webClient); 
+    private final WebCrawler webCrawler = new WebCrawler(webClient, new JsoupHtmlParser()); 
     
     @Test
     public void acceptanceTest() {
@@ -26,6 +27,5 @@ public class AcceptanceTest {
         assertThat(links, hasItem("https://www.babylonhealth.com/product"));
         assertThat(links, hasItem("https://www.babylonhealth.com/blog"));
         assertThat(links, hasItem("https://www.babylonhealth.com/download-app"));
-        
     }
 }
