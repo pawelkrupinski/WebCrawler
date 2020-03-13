@@ -26,8 +26,8 @@ class DomainOperations {
         }
     }
 
-    public boolean isInternal(String link) {
-        return link.startsWith("/") || link.contains(domain);
+    public boolean isInternal(String url) {
+        return url.startsWith("/") || url.contains(domain);
     }
 
     public String makeAbsolute(String url) {
