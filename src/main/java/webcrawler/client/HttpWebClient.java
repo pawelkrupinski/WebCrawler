@@ -1,4 +1,4 @@
-package webcrawler;
+package webcrawler.client;
 
 import java.io.IOException;
 import java.net.URL;

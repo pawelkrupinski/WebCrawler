@@ -1,6 +1,8 @@
 package webcrawler;
 
 import org.junit.jupiter.api.Test;
+import webcrawler.client.WebClient;
+import webcrawler.parser.HtmlParser;
 
 import java.util.List;
 import java.util.Optional;

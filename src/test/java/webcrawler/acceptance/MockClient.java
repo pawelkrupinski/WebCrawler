@@ -1,6 +1,6 @@
 package webcrawler.acceptance;
 
-import webcrawler.WebClient;
+import webcrawler.client.WebClient;
 
 import java.io.IOException;
 import java.net.URISyntaxException;

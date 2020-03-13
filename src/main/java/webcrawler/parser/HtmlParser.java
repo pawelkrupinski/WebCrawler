@@ -1,4 +1,4 @@
-package webcrawler;
+package webcrawler.parser;
 
 import java.util.Set;
 

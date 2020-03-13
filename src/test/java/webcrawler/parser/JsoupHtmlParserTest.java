@@ -1,4 +1,4 @@
-package webcrawler;
+package webcrawler.parser;
 
 import org.junit.jupiter.api.Test;
 
