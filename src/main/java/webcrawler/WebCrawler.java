@@ -1,11 +1,11 @@
 package webcrawler;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
 import static com.google.common.collect.Lists.newArrayList;
 import static com.google.common.collect.Sets.newHashSet;
+import static java.util.Collections.emptySet;
 
 public class WebCrawler {
     private final WebClient webClient;
@@ -36,6 +36,6 @@ public class WebCrawler {
     private Set<String> fetchUrls(String url) {
         return webClient.fetchPage(url)
                     .map(parser::internalLinks)
-                    .orElse(Collections.emptySet());
+                    .orElse(emptySet());
     }
 }
