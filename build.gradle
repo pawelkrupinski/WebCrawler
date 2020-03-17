@@ -1,4 +1,5 @@
 plugins {
+    id 'com.github.johnrengelman.shadow' version '5.2.0'
     id 'java'
 }
 
@@ -24,4 +25,11 @@ dependencies {
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.6.0'
     testImplementation 'org.hamcrest:hamcrest:2.2'
     testImplementation  'org.mockito:mockito-core:3.3.0'
+}
+
+shadowJar {
+    manifest {
+        attributes 'Main-Class': 'webcrawler.main.Main'
+    }
+    archiveVersion = ''
 }
