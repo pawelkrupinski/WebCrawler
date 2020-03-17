@@ -11,17 +11,13 @@ import webcrawler.WebCrawler;
 import webcrawler.client.HttpWebClient;
 import webcrawler.parser.JsoupHtmlParser;
 
-import java.util.List;
-
 public class Main {
 
     public static void main(String[] args) {
         final WebCrawler crawler = createCrawler();
         final String url = extractUrl(args);
 
-        List<String> internalLinks = crawler.internalLinks(url);
-        
-        internalLinks.forEach(System.out::println);
+        crawler.internalLinks(url, System.out::println);
     }
 
     private static String extractUrl(String[] args) {
