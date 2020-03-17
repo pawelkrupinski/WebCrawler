@@ -33,3 +33,12 @@ shadowJar {
     }
     archiveVersion = ''
 }
+
+task packageDistribution(type: Tar) {
+    archiveFileName = "WebCrawler.tar"
+    destinationDirectory = file("$buildDir/dist")
+
+    from "$buildDir/libs/"
+    from "babylon-demo-project"
+    dependsOn shadowJar
+} 

@@ -1,0 +1,3 @@
+#!/bin/bash
+
+java -jar WebCrawler-all.jar "$@"
