@@ -3,7 +3,7 @@ package webcrawler;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-class DomainOperations {
+public class DomainOperations {
     private final String domain;
 
     private DomainOperations(String domain) {

@@ -22,7 +22,8 @@ public class WebCrawlerTest {
 
     private final WebClient webClient = mock(WebClient.class);
     private final HtmlParser htmlParser = mock(HtmlParser.class);
-    private final WebCrawler webCrawler = new WebCrawler(webClient, htmlParser);
+    private final PageCrawler pageCrawler = new PageCrawler(webClient, htmlParser);
+    private final WebCrawler webCrawler = new WebCrawler(pageCrawler);
 
     @Test
     public void fetchesAPageWithLinks() {

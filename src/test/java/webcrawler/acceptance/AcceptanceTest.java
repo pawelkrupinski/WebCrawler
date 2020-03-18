@@ -1,6 +1,7 @@
 package webcrawler.acceptance;
 
 import org.junit.jupiter.api.Test;
+import webcrawler.PageCrawler;
 import webcrawler.parser.JsoupHtmlParser;
 import webcrawler.client.WebClient;
 import webcrawler.WebCrawler;
@@ -13,8 +14,9 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class AcceptanceTest {
 
     private final WebClient webClient = new MockClient();
-    private final WebCrawler webCrawler = new WebCrawler(webClient, new JsoupHtmlParser()); 
-    
+    private final PageCrawler pageCrawler = new PageCrawler(webClient, new JsoupHtmlParser());
+    private final WebCrawler webCrawler = new WebCrawler(pageCrawler);
+
     @Test
     public void acceptanceTest() {
         List<String> links = webCrawler.internalLinks("https://www.babylonhealth.com/");

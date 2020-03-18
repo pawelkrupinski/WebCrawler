@@ -7,6 +7,7 @@ import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Option;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
+import webcrawler.PageCrawler;
 import webcrawler.WebCrawler;
 import webcrawler.client.HttpWebClient;
 import webcrawler.parser.JsoupHtmlParser;
@@ -44,6 +45,7 @@ public class Main {
     }
 
     private static WebCrawler createCrawler() {
-        return new WebCrawler(new HttpWebClient(), new JsoupHtmlParser());
+        final PageCrawler pageCrawler = new PageCrawler(new HttpWebClient(), new JsoupHtmlParser());
+        return new WebCrawler(pageCrawler);
     }
 }
