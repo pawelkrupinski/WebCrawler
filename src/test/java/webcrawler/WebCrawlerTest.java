@@ -1,6 +1,7 @@
 package webcrawler;
 
 import org.junit.jupiter.api.Test;
+import webcrawler.page.PageCrawler;
 
 import java.util.Set;
 

@@ -1,8 +1,8 @@
-package webcrawler;
+package webcrawler.page;
 
 import org.junit.jupiter.api.Test;
-import webcrawler.client.WebClient;
-import webcrawler.parser.HtmlParser;
+import webcrawler.page.client.WebClient;
+import webcrawler.page.parser.HtmlParser;
 
 import java.util.Optional;
 import java.util.Set;
@@ -41,7 +41,6 @@ public class PageCrawlerTest {
         assertThat(links, is(newHashSet("http://myurl.com/url1", "http://myurl.com/url2")));
     }
     
-
     @Test
     public void convertsRelativeUrlToAbsolute() {
         when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));

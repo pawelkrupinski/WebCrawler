@@ -1,7 +1,7 @@
-package webcrawler;
+package webcrawler.page;
 
-import webcrawler.client.WebClient;
-import webcrawler.parser.HtmlParser;
+import webcrawler.page.client.WebClient;
+import webcrawler.page.parser.HtmlParser;
 
 import java.util.Set;
 import java.util.stream.Collectors;

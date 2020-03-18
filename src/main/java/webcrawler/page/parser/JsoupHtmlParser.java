@@ -1,4 +1,4 @@
-package webcrawler.parser;
+package webcrawler.page.parser;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;

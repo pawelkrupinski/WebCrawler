@@ -1,4 +1,4 @@
-package webcrawler.main;
+package webcrawler.commandline;
 
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;

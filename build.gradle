@@ -29,7 +29,7 @@ dependencies {
 
 shadowJar {
     manifest {
-        attributes 'Main-Class': 'webcrawler.main.Main'
+        attributes 'Main-Class': 'webcrawler.commandline.Main'
     }
     archiveVersion = ''
 }

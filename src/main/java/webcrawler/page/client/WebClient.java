@@ -1,4 +1,4 @@
-package webcrawler.client;
+package webcrawler.page.client;
 
 import java.util.Optional;
 

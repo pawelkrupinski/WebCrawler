@@ -1,10 +1,10 @@
 package webcrawler.acceptance;
 
 import org.junit.jupiter.api.Test;
-import webcrawler.PageCrawler;
 import webcrawler.WebCrawler;
-import webcrawler.client.WebClient;
-import webcrawler.parser.JsoupHtmlParser;
+import webcrawler.page.PageCrawler;
+import webcrawler.page.client.WebClient;
+import webcrawler.page.parser.JsoupHtmlParser;
 
 import java.util.Set;
 

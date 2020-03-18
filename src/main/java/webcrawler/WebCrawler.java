@@ -1,5 +1,7 @@
 package webcrawler;
 
+import webcrawler.page.PageCrawler;
+
 import java.util.Queue;
 import java.util.Set;
 

@@ -1,9 +1,9 @@
-package webcrawler;
+package webcrawler.page;
 
 import java.net.MalformedURLException;
 import java.net.URL;
 
-public class DomainOperations {
+class DomainOperations {
     private final String domain;
 
     private DomainOperations(String domain) {
