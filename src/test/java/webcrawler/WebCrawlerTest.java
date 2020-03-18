@@ -1,147 +1,82 @@
 package webcrawler;
 
 import org.junit.jupiter.api.Test;
-import webcrawler.client.WebClient;
-import webcrawler.parser.HtmlParser;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.Set;
 
-import static com.google.common.collect.Lists.newArrayList;
 import static com.google.common.collect.Sets.newHashSet;
 import static java.util.Collections.emptySet;
-import static org.hamcrest.CoreMatchers.hasItem;
-import static org.hamcrest.CoreMatchers.hasItems;
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class WebCrawlerTest {
 
-    private final WebClient webClient = mock(WebClient.class);
-    private final HtmlParser htmlParser = mock(HtmlParser.class);
-    private final PageCrawler pageCrawler = new PageCrawler(webClient, htmlParser);
+    private final PageCrawler pageCrawler = mock(PageCrawler.class);
     private final WebCrawler webCrawler = new WebCrawler(pageCrawler);
 
     @Test
     public void fetchesAPageWithLinks() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(htmlParser.internalLinks("mypage")).thenReturn(newHashSet("http://myurl.com/url1", "http://myurl.com/url2"));
+        when(pageCrawler.linksOn("1")).thenReturn(newHashSet("2", "3"));
+        
+        Set<String> links = newHashSet(webCrawler.internalLinks("1"));
 
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
-
-        assertThat(links, hasItems("http://myurl.com/url1", "http://myurl.com/url2", "http://myurl.com"));
+        assertThat(links, is(newHashSet("1", "2", "3")));
     }
 
     @Test
-    public void fetchRelativeUrls() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(htmlParser.internalLinks("mypage")).thenReturn(newHashSet("/url1", "/url2"));
+    public void crawlsSubsequentPages() {
+        when(pageCrawler.linksOn("1")).thenReturn(newHashSet("2", "3"));
+        when(pageCrawler.linksOn("2")).thenReturn(newHashSet("4"));
+        when(pageCrawler.linksOn("3")).thenReturn(newHashSet("5", "6"));
 
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
+        Set<String> links = webCrawler.internalLinks("1");
 
-        assertThat(links, hasItems("http://myurl.com/url1", "http://myurl.com/url2", "http://myurl.com"));
+        assertThat(links, is(newHashSet("1", "2", "3", "4", "5", "6")));
     }
 
     @Test
-    public void convertsRelativeUrlToAbsolute() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(htmlParser.internalLinks("mypage")).thenReturn(newHashSet("/url1", "/url2"));
+    public void handlesCircularReferences() {
+        when(pageCrawler.linksOn("1")).thenReturn(newHashSet("2"));
+        when(pageCrawler.linksOn("2")).thenReturn(newHashSet("3"));
+        when(pageCrawler.linksOn("3")).thenReturn(newHashSet("1"));
 
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
+        Set<String> links = webCrawler.internalLinks("1");
 
-        assertThat(links, hasItems("http://myurl.com/url1", "http://myurl.com/url2", "http://myurl.com"));
+        assertThat(links, is(newHashSet("1", "2", "3")));
     }
 
     @Test
-    public void dontFetchExternalUrls() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(htmlParser.internalLinks("mypage")).thenReturn(newHashSet("/url1", "url2"));
+    public void returnsOriginalUrlForAPageWithNoLinksOnIt() {
+        when(pageCrawler.linksOn("1")).thenReturn(emptySet());
 
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
+        Set<String> links = webCrawler.internalLinks("1");
 
-        assertThat(links, hasItems("http://myurl.com/url1", "http://myurl.com"));
-        assertThat(links, not(hasItem("url2")));
+        assertThat(links, is(newHashSet("1")));
+    }
+    
+    @Test
+    public void handlesSubsequentPagesWithNoLinksOnThem() {
+        when(pageCrawler.linksOn("1")).thenReturn(newHashSet("2"));
+        when(pageCrawler.linksOn("2")).thenReturn(emptySet());
+
+        Set<String> links = webCrawler.internalLinks("1");
+
+        assertThat(links, is(newHashSet("1", "2")));
     }
 
-    @Test
-    public void handleCircularLinks() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(htmlParser.internalLinks("mypage")).thenReturn(newHashSet("http://myurl.com"));
-        
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
-        
-        assertThat(links, hasItems("http://myurl.com"));
-    }    
-    
-    @Test
-    public void handleCircularLinks2() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(webClient.fetchPage("page1")).thenReturn(Optional.of("/url1"));
-        when(htmlParser.internalLinks("mypage")).thenReturn(newHashSet("page1"));
-        when(htmlParser.internalLinks("page1")).thenReturn(newHashSet("http://myurl.com"));
-        
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
-        
-        assertThat(links, hasItems("http://myurl.com"));
-    }    
-    
-    @Test
-    public void returnsOriginalUrlForNonExistentPage() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.empty());
-        
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
-        
-        assertThat(links, is(newArrayList("http://myurl.com")));
-    }    
-    
-    @Test
-    public void returnsOriginalWhenNoLinksOnThePage() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(htmlParser.internalLinks("mypage")).thenReturn(emptySet());
-        
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
-        
-        assertThat(links, is(newArrayList("http://myurl.com")));
-    }    
-    
-    @Test
-    public void followsLinks() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(webClient.fetchPage("http://myurl.com/url1")).thenReturn(Optional.of("page1"));
-        when(webClient.fetchPage("http://myurl.com/url2")).thenReturn(Optional.empty());
-        when(htmlParser.internalLinks("mypage")).thenReturn(newHashSet("/url1", "/url2"));
-        when(htmlParser.internalLinks("page1")).thenReturn(newHashSet("/url3"));
-        
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
-        
-        assertThat(links, hasItems("http://myurl.com", "http://myurl.com/url1", "http://myurl.com/url2", 
-                "http://myurl.com/url3"));
-    }    
-    
     @Test
     public void complexScenario() {
-        when(webClient.fetchPage("http://myurl.com")).thenReturn(Optional.of("mypage"));
-        when(webClient.fetchPage("http://myurl.com/url1")).thenReturn(Optional.of("page1"));
-        when(webClient.fetchPage("http://myurl.com/url2")).thenReturn(Optional.of("page2"));
-        when(webClient.fetchPage("http://myurl.com/url3")).thenReturn(Optional.empty());
-        when(webClient.fetchPage("http://myurl.com/url4")).thenReturn(Optional.of("page3"));
-        when(webClient.fetchPage("http://myurl.com/url5")).thenReturn(Optional.empty());
-        when(webClient.fetchPage("http://myurl.com/url6")).thenReturn(Optional.of("page4"));
+        when(pageCrawler.linksOn("1")).thenReturn(newHashSet("2", "3"));
+        when(pageCrawler.linksOn("2")).thenReturn(newHashSet("4"));
+        when(pageCrawler.linksOn("3")).thenReturn(newHashSet("5", "6"));
+        when(pageCrawler.linksOn("4")).thenReturn(newHashSet("1"));
+        when(pageCrawler.linksOn("5")).thenReturn(newHashSet("4", "5"));
+        when(pageCrawler.linksOn("6")).thenReturn(emptySet());
         
-        when(htmlParser.internalLinks("mypage")).thenReturn(newHashSet("/url1", "/url2"));
-        when(htmlParser.internalLinks("page1")).thenReturn(newHashSet("http://myurl.com/url3"));
-        when(htmlParser.internalLinks("page2")).thenReturn(newHashSet("/url4", "/url5"));
-        when(htmlParser.internalLinks("page3")).thenReturn(newHashSet("/url6"));
-        when(htmlParser.internalLinks("page4")).thenReturn(emptySet());
-        
-        List<String> links = webCrawler.internalLinks("http://myurl.com");
-        
-        assertThat(links, hasItems("http://myurl.com/url1", "http://myurl.com/url2", 
-                "http://myurl.com/url3", "http://myurl.com/url4", "http://myurl.com/url5", 
-                "http://myurl.com/url6"));
-    }    
-    
+        Set<String> links = webCrawler.internalLinks("1");
+
+        assertThat(links, is(newHashSet("1", "2", "3", "4", "5", "6")));
+    } 
 }

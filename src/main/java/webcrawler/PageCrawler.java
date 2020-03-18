@@ -17,7 +17,7 @@ public class PageCrawler {
         this.parser = parser;
     }
 
-    public Set<String> fetchUrls(String url) {
+    public Set<String> linksOn(String url) {
         final DomainOperations domain = DomainOperations.fromUrl(url);
 
         return webClient.fetchPage(url)
